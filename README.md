@@ -6,6 +6,14 @@
 
 SAEPS is a finite-damping reduced Gauss--Newton curvature diagnostic for trained inverse physics-informed neural networks (PINNs). At a fixed checkpoint, it removes residual directions locally explainable by neural-state adaptation and estimates the remaining parameter curvature. Exact-reference accuracy is validated on compact one-dimensional inverse-PINN benchmarks.
 
+## CAMWA paper reproduction
+
+The [SAEPS-CAMWA companion repository](https://github.com/milumilelu/SAEPS-CAMWA)
+provides the revised LaTeX source, processed numerical extracts, figure and table
+generators, and numerical tests for *Correcting frozen-state curvature in inverse
+physics-informed neural networks via regularized state elimination*. The evidence
+map there links to the experimental records and implementations archived here.
+
 ## What SAEPS computes
 
 For residual Jacobians with respect to neural state and physical parameters, SAEPS applies a damped state-space elimination. The matrix-free implementation in `src/saeps/core.py` uses JVP/VJP operations and iterative solves rather than constructing the full neural-state Jacobian or state curvature matrix. The diagnostic is local, finite-damping, checkpoint-dependent, and residual-space based.
